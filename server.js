@@ -8,17 +8,17 @@ const nodemailer = require('nodemailer');
 
 const app = express();
 
-// --- MIDDLEWARES ---
+
 app.use(cors());
 app.use(express.json());
 
-// --- CONEXÃO BANCO (NEON) ---
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
 
-// --- CONFIGURAÇÃO NODEMAILER ---
+
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
@@ -27,10 +27,10 @@ const transporter = nodemailer.createTransport({
   }
 });
 
-// --- ROTA TESTE ---
+
 app.get('/', (req, res) => res.send('Voyage API - Online 🚀'));
 
-// --- ROTAS DE AUTENTICAÇÃO ---
+
 app.post('/api/auth/register', async (req, res) => {
   const { name, email, password } = req.body;
   try {
@@ -59,7 +59,7 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
-// --- ROTA DE RESERVAS (DO SEU NOVO ARQUIVO) ---
+
 app.post('/api/bookings', async (req, res) => {
   const { fullName, email, checkIn, checkOut, guests, roomType, specialRequests } = req.body;
 
@@ -75,7 +75,7 @@ app.post('/api/bookings', async (req, res) => {
     const values = [fullName, email, checkIn, checkOut, guests, roomType, specialRequests];
     const result = await pool.query(query, values);
     
-    // E-mail Profissional
+    
     const mailOptions = {
       from: `"Voyage Hotel Sanctuary" <${process.env.EMAIL_USER}>`,
       to: email, 
